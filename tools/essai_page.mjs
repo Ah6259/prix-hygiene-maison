@@ -175,6 +175,14 @@ for (const [nom, w, h, mobile] of [["telephone", 390, 844, true], ["ordinateur",
   verif(await val(`[...document.querySelectorAll('.pied a')].some(a => a.href === "https://clicvia.com/confidentialite/") && [...document.querySelectorAll('.pied a')].some(a => a.href === "https://clicvia.com/conditions/")`), "pied : Confidentialité et Conditions (§ 58)");
   verif(await val(`!document.body.textContent.match(/pourcentage|commission/i)`), "rien sur la commission (consigne d'Ahmed)");
   verif(await val(`document.documentElement.scrollWidth <= innerWidth`), "rien ne dépasse de l'écran (accueil)");
+  // DESIGN.1 (§ 77, 05/12/2026) : noms jamais coupés par « … », cibles d'au moins 24 px (zone ::after comprise), rangée des rayons estompée au bout
+  verif(await val(`![...document.querySelectorAll("body *")].some(e => { const s = getComputedStyle(e); const t = (e.innerText || "").trim();
+    return e.offsetParent && s.textOverflow === "ellipsis" && e.scrollWidth > e.clientWidth + 1 && t && t.length <= 40 && e.closest(".ou"); })`), "DESIGN.1 : enseigne et « dans N magasins sur M » jamais coupés par « … »");
+  verif(await val(`(() => { const o = document.querySelector("#grille .carte .ou"); return !!o && /Carrefour |Géant |Tutto Clean /.test(o.textContent + " "); })()`), "DESIGN.1 : espace entre l'enseigne et « dans N magasins »");
+  verif(await val(`![...document.querySelectorAll(".saut, .bandeau-haut a.num, .lien-tout")].some(e => { const r = e.getBoundingClientRect(), a = getComputedStyle(e, "::after");
+    const zone = a.content !== "none" && a.position === "absolute" ? 44 : r.height; return r.width > 4 && zone < 24; })`), "DESIGN.1 : « Aller aux produits », téléphone, « Voir tout » : au moins 24 px à toucher");
+  verif(await val(`(() => { const f = document.querySelector("#familles"); window.majDebordement && window.majDebordement();
+    return f.scrollWidth <= f.clientWidth + 8 || f.classList.contains("deborde-fin") && getComputedStyle(f).maskImage !== "none"; })()`), "DESIGN.1 : rangée des rayons estompée au bout quand elle défile");
   const chevauche = `(() => { const a = document.querySelector(".logo-txt").getBoundingClientRect(), b = document.querySelector(".entete-actions").getBoundingClientRect();
     return document.documentElement.dir === "rtl" ? a.left < b.right : a.right > b.left; })()`;
   verif(!(await val(chevauche)), "en-tête : le nom du site n'est pas coupé par les boutons");

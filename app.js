@@ -313,10 +313,10 @@
     var photo = p.i ? '<img src="' + esc(p.i) + '" alt="' + esc((p.m ? p.m + " " : "") + p.n) + '" loading="lazy" decoding="async" width="240" height="240">'
       : sansPhoto(p);
     var unite = p.pu ? '<span class="unite">' + dt(p.pu[0]) + " DT / " + esc((t("unite") || {})[p.pu[1]] || p.pu[1]) + '</span>' : "";
-    var ou = '<span class="enseigne enseigne-' + esc(p.e) + '">' + esc(nomEnseigne(p.e)) + "</span>" +
+    var ou = '<span class="enseigne enseigne-' + esc(p.e) + '">' + esc(nomEnseigne(p.e)) + "</span> " +
       (p.nb && p.nb[1] > 1 ? esc(t("magasins", { n: iso(String(p.nb[0])), m: iso(String(p.nb[1])) })) : "");
     var tc = tutto[p.id], ligneTutto = tc ? '<span class="tutto">' + esc(t("tuttoPrix", { p: dt(tc.p) })) + "</span>" : "";
-    if (p.e === "tutto") ou = '<span class="enseigne enseigne-tutto">Tutto Clean</span>' + esc(t("tuttoChez").replace(/^.*·\s*/, ""));
+    if (p.e === "tutto") ou = '<span class="enseigne enseigne-tutto">Tutto Clean</span> ' + esc(t("tuttoChez").replace(/^.*·\s*/, ""));
     var ajout = q ? '<div class="qtes"><button type="button" data-moins="' + esc(p.id) + '" aria-label="' + esc(t("moins")) + '">−</button><span>' + q + '</span><button type="button" data-plus="' + esc(p.id) + '" aria-label="' + esc(t("plus")) + '">+</button></div>'
       : '<button type="button" class="btn-ajout" data-plus="' + esc(p.id) + '">' + svg("M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2", 17) + esc(t("ajouter")) + '</button>';
     return '<article class="carte' + (rem >= 0.02 ? " en-promo" : "") + '" data-id="' + esc(p.id) + '">' + (rem >= 0.02 ? '<span class="badge-promo">−' + Math.round(rem * 100) + " %</span>" : "") +
@@ -625,5 +625,18 @@
     if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ""; } }   // anti-iframe
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
+  // DESIGN.1 (§ 77, 05/12/2026) : la rangée des rayons qui défile s'estompe du côté où il reste à voir (classe « deborde-fin »)
+  (function () {
+    function maj() {
+      var el = document.getElementById("familles"); if (!el) return;
+      var reste = el.scrollWidth - el.clientWidth - Math.abs(el.scrollLeft);
+      el.classList.toggle("deborde-fin", reste > 4);
+    }
+    window.majDebordement = maj;                                  // crochet des essais
+    document.addEventListener("scroll", maj, true);
+    window.addEventListener("resize", maj);
+    window.addEventListener("load", maj);
+    if (window.MutationObserver) document.addEventListener("DOMContentLoaded", function () { var f = document.getElementById("familles"); if (f) new MutationObserver(maj).observe(f, { childList: true }); maj(); });
+  })();
   window.HM = { dt: dt, messageCommande: messageCommande, numeroCommande: numeroCommande, liste: liste };   // pour les tests
 })();

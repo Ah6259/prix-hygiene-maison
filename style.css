@@ -383,3 +383,14 @@ body.a-panier main{padding-bottom:84px}
 }
 .boutique-txt h2{margin-bottom:2px}
 .pied .marque-pied b .et{color:#5EEAD4}
+/* DESIGN.1 (§ 77, 05/12/2026, grille UI UX Pro Max, comme voiture.clicvia.com) :
+   noms jamais coupés par « … » (enseigne + « dans N magasins sur M » passe à la ligne) ; cibles d'au moins 44 px à toucher
+   (marge négative : la mise en page ne bouge pas) ; lien « Aller aux produits » caché au-dessus de la page jusqu'au clavier ;
+   rangée des rayons estompée au bout tant qu'il reste à voir. */
+.carte .ou{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+.saut{width:auto;height:auto;clip-path:none;min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;transform:translateY(-110%);transition:transform .15s}
+.saut:focus{transform:none}
+.bandeau-haut a.num{display:inline-block;padding:10px 0;margin:-10px 0}
+.lien-tout{padding:11px 6px;margin:-11px -6px}
+.deborde-fin{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
+[dir="rtl"] .deborde-fin{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent);mask-image:linear-gradient(to left,#000 80%,transparent)}

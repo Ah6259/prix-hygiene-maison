@@ -114,3 +114,8 @@ et modèle « suivi de prix » : dépôt privé projets-ahmed (dossier parent `_
   `tools/lastmod.py`, empreinte du contenu sans menus, pied, scripts, ?v= ni dates, gardée dans `tools/lastmod.json`). Après toute
   modification de index.html (puis `node tools/construire_ar.mjs`) : `python3 tools/lastmod.py tools/lastmod.json`, sinon le test
   `python tools/test_lastmod.py tools/lastmod.json` (tests.yml) est rouge. Dates du jour : 20/11 (avant : 21/11). Aucune page maigre.
+- **05/12/2026 — DESIGN.1 (§ 77, une amélioration = tous les sites ; modèle voiture.clicvia.com)** : enseigne + « dans N magasins sur M » (`.carte .ou`)
+  passe à la ligne au lieu d'être coupée par « … » (et une vraie espace après le nom de l'enseigne : « Carrefour dans… ») ; « Aller aux produits » (`.saut`)
+  caché au-dessus de la page (44 px, visible au clavier), numéro du bandeau et « Voir tout → » à 37-44 px à toucher (marge négative, mise en page inchangée) ;
+  rangée des rayons `#familles` estompée au bout (`deborde-fin`, fin d'app.js, aussi en arabe). Bloc « DESIGN.1 » de fin de style.css ; 4 essais « DESIGN.1 »
+  dans tools/essai_page.mjs (vérifiés par sabotage). style.css et app.js 20261205a, `CACHE_VERSION` 7. Contrôle `audit_accueils.mjs` (projets-ahmed) : 0 défaut.
