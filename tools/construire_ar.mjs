@@ -29,9 +29,9 @@ h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(TITRE_AR)}</title>`);
 h = h.replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(DESC_AR)}"`);
 h = h.replace('<link rel="canonical" href="https://hygiene.clicvia.com/">', `<link rel="canonical" href="${ADRESSE}ar/">`);
 h = h.replace('<meta http-equiv="content-language" content="fr">', '<meta http-equiv="content-language" content="ar">');
-// LANGUES.LIENS (10/12/2026) : lien lisible sans script vers la page française (avec <base href="/">, « ./ » = https://hygiene.clicvia.com/)
+// LANGUES.LIENS (10/12/2026) : lien lisible sans script vers la page française (adresse absolue « / » = https://hygiene.clicvia.com/, quelle que soit la <base>)
 h = h.replace('<p class="autre-langue conteneur"><a href="ar/" hreflang="ar" rel="alternate">Cette page en arabe</a></p>',
-  '<p class="autre-langue conteneur"><a href="./" hreflang="fr" rel="alternate">هذه الصفحة بالفرنسية</a></p>');
+  '<p class="autre-langue conteneur"><a href="/" hreflang="fr" rel="alternate">هذه الصفحة بالفرنسية</a></p>');
 h = h.replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(OG_TITRE_AR)}"`);
 h = h.replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(OG_DESC_AR)}"`);
 h = h.replace('<meta property="og:url" content="https://hygiene.clicvia.com/">', `<meta property="og:url" content="${ADRESSE}ar/">`);
@@ -62,7 +62,7 @@ if (manque.length) { console.log("ÉCHEC : textes arabes manquants dans app.js (
 {
   const ko = [];
   const deco = t => t.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-  for (const [lang, page, cible] of [["fr", html, "ar/"], ["ar", h, "./"]]) {
+  for (const [lang, page, cible] of [["fr", html, "ar/"], ["ar", h, "/"]]) {
     const autre = lang === "fr" ? "ar" : "fr";
     if (!page.includes(`<html lang="${lang}"`) || !page.includes(`<meta http-equiv="content-language" content="${lang}">`)) ko.push(`${lang} : content-language`);
     if (!page.replace(/<head>[\s\S]*?<\/head>/, "").includes(`<a href="${cible}" hreflang="${autre}" rel="alternate">`)) ko.push(`${lang} : lien <a hreflang="${autre}" rel="alternate">`);
