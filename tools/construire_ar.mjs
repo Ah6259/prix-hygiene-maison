@@ -28,6 +28,10 @@ h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">
 h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(TITRE_AR)}</title>`);
 h = h.replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(DESC_AR)}"`);
 h = h.replace('<link rel="canonical" href="https://hygiene.clicvia.com/">', `<link rel="canonical" href="${ADRESSE}ar/">`);
+h = h.replace('<meta http-equiv="content-language" content="fr">', '<meta http-equiv="content-language" content="ar">');
+// LANGUES.LIENS (10/12/2026) : lien lisible sans script vers la page française (avec <base href="/">, « ./ » = https://hygiene.clicvia.com/)
+h = h.replace('<p class="autre-langue conteneur"><a href="ar/" hreflang="ar" rel="alternate">Cette page en arabe</a></p>',
+  '<p class="autre-langue conteneur"><a href="./" hreflang="fr" rel="alternate">هذه الصفحة بالفرنسية</a></p>');
 h = h.replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(OG_TITRE_AR)}"`);
 h = h.replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(OG_DESC_AR)}"`);
 h = h.replace('<meta property="og:url" content="https://hygiene.clicvia.com/">', `<meta property="og:url" content="${ADRESSE}ar/">`);
@@ -52,6 +56,30 @@ h = h.replace(/href="#([a-z0-9-]+)"/g, 'href="ar/#$1"').replace('<a class="logo"
 h = h.replace('<button type="button" class="btn-langue" id="btn-langue" lang="ar">العربية</button>', '<button type="button" class="btn-langue" id="btn-langue" lang="fr">Français</button>');
 h = h.replace('src="assets/qr/hygiene-fr.svg"', 'src="assets/qr/hygiene-ar.svg"').replace('href="assets/qr/hygiene-fr.png"', 'href="assets/qr/hygiene-ar.png"');
 if (manque.length) { console.log("ÉCHEC : textes arabes manquants dans app.js (T.ar) : " + [...new Set(manque)].join(", ")); process.exit(1); }
+
+// LANGUES.LIENS (10/12/2026, test qui bloque) : sur les deux pages, content-language = <html lang>, lien <a hreflang rel="alternate">
+// vers l'autre langue, titre <= 60 (70 en arabe) sans « … », description 40-155 ; plan du site avec xhtml:link fr / ar / x-default.
+{
+  const ko = [];
+  const deco = t => t.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  for (const [lang, page, cible] of [["fr", html, "ar/"], ["ar", h, "./"]]) {
+    const autre = lang === "fr" ? "ar" : "fr";
+    if (!page.includes(`<html lang="${lang}"`) || !page.includes(`<meta http-equiv="content-language" content="${lang}">`)) ko.push(`${lang} : content-language`);
+    if (!page.replace(/<head>[\s\S]*?<\/head>/, "").includes(`<a href="${cible}" hreflang="${autre}" rel="alternate">`)) ko.push(`${lang} : lien <a hreflang="${autre}" rel="alternate">`);
+    const t = deco((page.match(/<title>([^<]*)<\/title>/) || [, ""])[1]), d = deco((page.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+    if (!t || t.length > (lang === "ar" ? 70 : 60) || /…|\.\.\./.test(t)) ko.push(`${lang} : titre ${t.length}`);
+    if (d.length < 40 || d.length > 155) ko.push(`${lang} : description ${d.length}`);
+  }
+  const plan = readFileSync(join(RACINE, "sitemap.xml"), "utf8");
+  if (!plan.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) ko.push("plan : xmlns:xhtml");
+  for (const u of [ADRESSE, ADRESSE + "ar/"]) {
+    const b = (plan.match(new RegExp(`<url><loc>${u}</loc>([\\s\\S]*?)</url>`)) || [, ""])[1];
+    for (const [hl, a] of [["fr", ADRESSE], ["ar", ADRESSE + "ar/"], ["x-default", ADRESSE]])
+      if (!b.includes(`<xhtml:link rel="alternate" hreflang="${hl}" href="${a}"/>`)) ko.push(`plan ${u} : ${hl}`);
+  }
+  if (ko.length) { console.log("ÉCHEC LANGUES.LIENS : " + ko.join(" ; ")); process.exit(1); }
+  console.log("ok LANGUES.LIENS (content-language, lien vers l'autre langue, titres, descriptions, plan du site)");
+}
 
 const sortie = join(RACINE, "ar", "index.html");
 if (process.argv.includes("--verifier")) {

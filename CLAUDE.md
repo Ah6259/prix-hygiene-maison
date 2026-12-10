@@ -119,3 +119,12 @@ et modèle « suivi de prix » : dépôt privé projets-ahmed (dossier parent `_
   caché au-dessus de la page (44 px, visible au clavier), numéro du bandeau et « Voir tout → » à 37-44 px à toucher (marge négative, mise en page inchangée) ;
   rangée des rayons `#familles` estompée au bout (`deborde-fin`, fin d'app.js, aussi en arabe). Bloc « DESIGN.1 » de fin de style.css ; 4 essais « DESIGN.1 »
   dans tools/essai_page.mjs (vérifiés par sabotage). style.css et app.js 20261205a, `CACHE_VERSION` 7. Contrôle `audit_accueils.mjs` (projets-ahmed) : 0 défaut.
+
+## 10/12/2026 — LANGUES.LIENS (Bing montrait la page d'une langue aux recherches de l'autre, vu sur Documents)
+- Manquait : aucun lien `<a>` lisible sans script vers l'autre langue (le bouton de langue est fabriqué par app.js), `<meta http-equiv="content-language">`,
+  x-default dans le plan du site.
+- Réparé : `index.html` (content-language fr + `<p class="autre-langue">` « Cette page en arabe » avant le pied de page), `tools/construire_ar.mjs`
+  (content-language ar + « هذه الصفحة بالفرنسية » vers `./`), `style.css` (`.autre-langue`, cible ≥ 44 px ; ?v=20261210a partout, `CACHE_VERSION` 8),
+  `sitemap.xml` (xhtml:link x-default).
+- Test qui bloque (vérifié par sabotage) : `node tools/construire_ar.mjs --verifier` (tests.yml) contrôle content-language, lien `<a hreflang rel="alternate">`,
+  titre ≤ 60 (70 en arabe), description 40-155 et xhtml:link fr / ar / x-default ; contrôle en ligne : `outils visibilite/liens_langues.py hygiene`.
