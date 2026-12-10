@@ -128,3 +128,5 @@ et modèle « suivi de prix » : dépôt privé projets-ahmed (dossier parent `_
   `sitemap.xml` (xhtml:link x-default).
 - Test qui bloque (vérifié par sabotage) : `node tools/construire_ar.mjs --verifier` (tests.yml) contrôle content-language, lien `<a hreflang rel="alternate">`,
   titre ≤ 60 (70 en arabe), description 40-155 et xhtml:link fr / ar / x-default ; contrôle en ligne : `outils visibilite/liens_langues.py hygiene`.
+- § 73 (même jour) : les textes CACHÉS de la page arabe (aria-label, title, alt) étaient en français (contrôle complet, point 2) : table `CACHES_AR`
+  de `tools/construire_ar.mjs` ; tout texte caché sans arabe restant fait échouer `construire_ar.mjs` (et donc `--verifier` dans tests.yml).

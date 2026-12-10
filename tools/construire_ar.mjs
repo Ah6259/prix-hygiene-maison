@@ -55,6 +55,26 @@ h = h.replace(/(\sdata-t-ph="([^"]+)"[^>]*?\splaceholder=")[^"]*"|(\splaceholder
 h = h.replace(/href="#([a-z0-9-]+)"/g, 'href="ar/#$1"').replace('<a class="logo" href="./"', '<a class="logo" href="ar/"');
 h = h.replace('<button type="button" class="btn-langue" id="btn-langue" lang="ar">العربية</button>', '<button type="button" class="btn-langue" id="btn-langue" lang="fr">Français</button>');
 h = h.replace('src="assets/qr/hygiene-fr.svg"', 'src="assets/qr/hygiene-ar.svg"').replace('href="assets/qr/hygiene-fr.png"', 'href="assets/qr/hygiene-ar.png"');
+// § 73 (10/12/2026) : textes CACHÉS (aria-label, title, alt) en arabe sur la page arabe (contrôle commun controle_seo.mjs)
+const CACHES_AR = [
+  ['aria-label="Chercher un produit ou une marque"', 'aria-label="ابحث عن منتج أو علامة"'],
+  ['aria-label="Chercher une marque"', 'aria-label="ابحث عن علامة"'],
+  ['aria-label="Fermer"', 'aria-label="إغلاق"'],
+  ['aria-label="Magasin"', 'aria-label="المغازة"'],
+  ['aria-label="Partager le site"', 'aria-label="شارك الموقع"'],
+  ['aria-label="Rayons"', 'aria-label="الأقسام"'],
+  ['aria-label="Trier"', 'aria-label="الترتيب"'],
+  ['aria-label="Voir mon panier"', 'aria-label="اطّلع على طلبي"'],
+  ['title="Partager"', 'title="شارك"'],
+  ['aria-label="Prix Hygiène &amp; Maison — accueil"', 'aria-label="الصفحة الرئيسية — Hygiène &amp; Maison"'],
+  ['aria-label="Tutto Clean sur Google Maps : itinéraire"', 'aria-label="الطريق إلى Tutto Clean على خرائط Google"'],
+  ['alt="Carte : Tutto Clean, 53 avenue de l\'UMA, Borj Louizir"', 'alt="خريطة: Tutto Clean، 53 شارع اتحاد المغرب العربي، برج الوزير"'],
+  ['alt="QR code du site hygiene.clicvia.com"', 'alt="رمز QR لموقع hygiene.clicvia.com"'],
+];
+for (const [fr, ar] of CACHES_AR) { if (!h.includes(fr)) manque.push("texte caché : " + fr); h = h.split(fr).join(ar); }
+const cachesFr = [...h.matchAll(/\s(?:aria-label|title|alt|placeholder)="([^"]*)"/g)].map(m => m[1]).filter(t => t && !/[\u0600-\u06FF]/.test(t));
+if (cachesFr.length) manque.push("textes cachés encore en français : " + cachesFr.join(" | "));
+
 if (manque.length) { console.log("ÉCHEC : textes arabes manquants dans app.js (T.ar) : " + [...new Set(manque)].join(", ")); process.exit(1); }
 
 // LANGUES.LIENS (10/12/2026, test qui bloque) : sur les deux pages, content-language = <html lang>, lien <a hreflang rel="alternate">

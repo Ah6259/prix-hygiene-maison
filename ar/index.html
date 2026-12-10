@@ -57,25 +57,25 @@
 
 <header class="entete">
   <div class="conteneur">
-    <a class="logo" href="ar/" aria-label="Prix Hygiène &amp; Maison — accueil">
+    <a class="logo" href="ar/" aria-label="الصفحة الرئيسية — Hygiène &amp; Maison">
       <img src="assets/icons/icon.svg?v=3" width="42" height="42" alt="">
       <span class="logo-txt"><b>Hygiène <span class="et">&amp; Maison</span></b></span>
     </a>
     <div class="recherche">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="q" autocomplete="off" enterkeyhint="search" placeholder="ابحث عن منتج أو علامة…" aria-label="Chercher un produit ou une marque" data-t-ph="chercher">
+      <input type="search" id="q" autocomplete="off" enterkeyhint="search" placeholder="ابحث عن منتج أو علامة…" aria-label="ابحث عن منتج أو علامة" data-t-ph="chercher">
     </div>
-    <button type="button" class="btn-partager partager" id="btn-partager" aria-label="Partager le site" title="Partager">
+    <button type="button" class="btn-partager partager" id="btn-partager" aria-label="شارك الموقع" title="شارك">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3" stroke="currentColor" stroke-width="2"/></svg>
     </button>
-    <button type="button" class="btn-panier" id="btn-panier" aria-label="Voir mon panier">
+    <button type="button" class="btn-panier" id="btn-panier" aria-label="اطّلع على طلبي">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
       <span class="panier-nb" id="panier-nb" hidden>0</span>
       <span class="bp-txt"><span data-t="panier">السلة</span><small id="panier-total"></small></span>
     </button>
   </div>
   <div class="rayons-barre">
-    <div class="conteneur"><nav class="familles" id="familles" aria-label="Rayons"></nav></div>
+    <div class="conteneur"><nav class="familles" id="familles" aria-label="الأقسام"></nav></div>
   </div>
 </header>
 
@@ -115,8 +115,8 @@
             <span data-t="itineraire">عنوان المحل</span>
           </a>
         </div>
-        <a class="boutique-carte" href="https://www.google.com/maps/place/Tutto+Clean/data=!4m2!3m1!1s0x0:0x9df9049a18b3af98" target="_blank" rel="noopener" aria-label="Tutto Clean sur Google Maps : itinéraire">
-          <img src="assets/boutique-carte.webp?v=1" width="720" height="420" alt="Carte : Tutto Clean, 53 avenue de l'UMA, Borj Louizir" loading="lazy">
+        <a class="boutique-carte" href="https://www.google.com/maps/place/Tutto+Clean/data=!4m2!3m1!1s0x0:0x9df9049a18b3af98" target="_blank" rel="noopener" aria-label="الطريق إلى Tutto Clean على خرائط Google">
+          <img src="assets/boutique-carte.webp?v=1" width="720" height="420" alt="خريطة: Tutto Clean، 53 شارع اتحاد المغرب العربي، برج الوزير" loading="lazy">
           <span class="carte-adresse"><b>Tutto Clean</b><span data-t="adresse">53 شارع اتحاد المغرب العربي، برج الوزير (سكرة)</span><span class="carte-itin" data-t="itin">← الطريق</span></span>
         </a>
       </div>
@@ -143,7 +143,7 @@
 
     <section class="section conteneur" id="qr" aria-labelledby="t-qr">
       <div class="qr-carte">
-        <img id="qr-image" src="assets/qr/hygiene-ar.svg" width="180" height="180" alt="QR code du site hygiene.clicvia.com">
+        <img id="qr-image" src="assets/qr/hygiene-ar.svg" width="180" height="180" alt="رمز QR لموقع hygiene.clicvia.com">
         <div class="qr-txt">
           <h2 id="t-qr" data-t="qr-titre">شارك الموقع</h2>
           <p class="qr-adresse num">hygiene.clicvia.com</p>
@@ -165,14 +165,14 @@
     <div class="sous-rayons" id="sous-rayons" hidden></div>
     <div class="outils">
       <button type="button" class="btn-filtre" id="btn-marques" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h16M7 12h10M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="txt-marques">Marques</span></button>
-      <select id="magasin" aria-label="Magasin">
+      <select id="magasin" aria-label="المغازة">
         <option value="" data-t="tous-magasins">كل المتاجر</option>
         <option value="carrefour">Carrefour</option>
         <option value="geant">Géant</option>
         <option value="tutto">Tutto Clean</option>
       </select>
       <span class="espace"></span>
-      <select id="tri" aria-label="Trier">
+      <select id="tri" aria-label="الترتيب">
         <option value="pertinence" data-t="tri-pertinence">الأنسب</option>
         <option value="prix" data-t="tri-prix">الأرخص أولاً</option>
         <option value="prix-desc" data-t="tri-prix-desc">الأغلى أولاً</option>
@@ -182,7 +182,7 @@
       </select>
     </div>
     <div class="panneau-marques" id="panneau-marques" hidden>
-      <input type="search" id="q-marque" placeholder="ابحث عن علامة" aria-label="Chercher une marque" data-t-ph="chercher-marque">
+      <input type="search" id="q-marque" placeholder="ابحث عن علامة" aria-label="ابحث عن علامة" data-t-ph="chercher-marque">
       <div class="liste-marques" id="liste-marques"></div>
       <div class="actions"><button type="button" id="marques-effacer" data-t="effacer">مسح</button><button type="button" id="marques-ok" data-t="valider">تأكيد</button></div>
     </div>
@@ -208,7 +208,7 @@
   <form method="dialog" class="panier-in" id="form-commande" novalidate>
     <div class="panier-tete">
       <h2 id="panier-titre" data-t="panier-titre">طلبي</h2>
-      <button type="submit" value="fermer" class="btn-fermer" aria-label="Fermer">✕</button>
+      <button type="submit" value="fermer" class="btn-fermer" aria-label="إغلاق">✕</button>
     </div>
     <ul class="panier-liste" id="panier-liste"></ul>
     <p class="panier-estim" id="panier-estim"></p>
