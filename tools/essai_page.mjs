@@ -99,12 +99,25 @@ await new Promise(r => srv.listen(0, "127.0.0.1", r));
 const url = `http://127.0.0.1:${srv.address().port}/`;
 const CHROME = ["/opt/pw-browsers/chromium", "/usr/bin/google-chrome", "/usr/bin/chromium-browser", "/usr/bin/chromium",
   "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"];
-const PORT = 9400 + Math.floor(Math.random() * 400);
-const chrome = spawn(CHROME.find(c => existsSync(c)) || CHROME[0],
-  ["--headless=new", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "hm-"))}`, "about:blank"], { stdio: "ignore" });
-let cibles;
-for (let i = 0; i < 80 && !cibles; i++) { try { cibles = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch { await pause(250); } }
-const ws = new WebSocket(cibles.find(c => c.type === "page").webSocketDebuggerUrl);
+// Démarrage de Chromium SOLIDE (panne du 10/12/2026 : Chromium pas prêt en 20 s sur le robot -> « cibles » vide -> TypeError) :
+// jusqu'à 3 essais de 45 s chacun, nouveau port à chaque essai, et message clair si Chromium ne démarre vraiment pas.
+const CHEMIN_CHROME = CHROME.find(c => existsSync(c)) || CHROME[0];
+let chrome, page;
+for (let essai = 1; essai <= 3 && !page; essai++) {
+  const PORT = 9400 + Math.floor(Math.random() * 400);
+  let journal = "";
+  chrome = spawn(CHEMIN_CHROME,
+    ["--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", `--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "hm-"))}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  chrome.on("error", e => { journal += String(e); });
+  chrome.stderr.on("data", d => { journal = (journal + d).slice(-2000); });
+  for (let i = 0; i < 180 && !page; i++) {
+    try { const liste = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); page = Array.isArray(liste) && liste.find(c => c.type === "page" && c.webSocketDebuggerUrl); } catch {}
+    if (!page) await pause(250);
+  }
+  if (!page) { console.log(`Chromium pas prêt (essai ${essai}/3, ${CHEMIN_CHROME}) : ${journal.trim().split("\n").slice(-3).join(" | ") || "aucun message"}`); chrome.kill(); }
+}
+if (!page) { console.error("DÉFAUT : Chromium n'a pas démarré après 3 essais : essai de la page impossible."); srv.close(); process.exit(1); }
+const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener("open", r));
 let n = 0; const attente = {}, erreurs = [];
 ws.addEventListener("message", e => {

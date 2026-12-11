@@ -146,6 +146,12 @@ with tempfile.TemporaryDirectory() as tmp:
     etat = json.loads((relever.DONNEES / "etat.json").read_text(encoding="utf-8"))
     ok(etat["geant"]["erreur"] and etat["carrefour"]["erreur"] is None, "état : panne Géant notée, Carrefour lu")
 
+# Essai de la page (étape du robot maj-prix) : démarrage de Chromium avec plusieurs essais et message clair
+# (panne du 10/12/2026 : Chromium pas prêt en 20 s -> « TypeError ... reading 'find' » -> robot rouge sans explication).
+essai = (Path(__file__).resolve().parent / "essai_page.mjs").read_text(encoding="utf-8")
+ok("cibles.find(" not in essai, "essai_page.mjs : jamais « cibles.find » sans vérifier que Chromium a répondu")
+ok("essai <= 3" in essai and "Chromium n'a pas démarré" in essai, "essai_page.mjs : Chromium démarré en 3 essais, message clair sinon")
+
 print()
 if ECHECS:
     print(f"{len(ECHECS)} ÉCHEC(S)")
