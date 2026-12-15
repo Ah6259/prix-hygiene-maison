@@ -1,14 +1,14 @@
 {
  "carrefour": {
-  "date": "2026-12-14",
-  "derniere_reussite": "2026-12-14",
+  "date": "2026-12-15",
+  "derniere_reussite": "2026-12-15",
   "erreur": null,
-  "offres": 2394
+  "offres": 2386
  },
  "geant": {
-  "date": "2026-12-14",
-  "derniere_reussite": "2026-12-14",
+  "date": "2026-12-15",
+  "derniere_reussite": "2026-12-15",
   "erreur": null,
-  "offres": 3887
+  "offres": 3890
  }
 }
