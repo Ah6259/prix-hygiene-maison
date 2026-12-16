@@ -54,6 +54,9 @@ h = h.replace(/(\sdata-t-ph="([^"]+)"[^>]*?\splaceholder=")[^"]*"|(\splaceholder
 // liens internes : ancres et accueil de la page arabe (avec <base href="/">, « #x » mènerait à la page française)
 h = h.replace(/href="#([a-z0-9-]+)"/g, 'href="ar/#$1"').replace('<a class="logo" href="./"', '<a class="logo" href="ar/"');
 h = h.replace('<button type="button" class="btn-langue" id="btn-langue" lang="ar">العربية</button>', '<button type="button" class="btn-langue" id="btn-langue" lang="fr">Français</button>');
+// § 73 (16/12/2026, robot liens-sites) : lien vers un autre de nos sites = même langue que la page, écrit DANS le HTML (lu sans script) ;
+// app.js garde l'adresse française dans data-href-fr pour le bouton de langue
+h = h.replace(/<a href="([^"]+)" data-href-ar="([^"]+)"/g, '<a href="$2" data-href-fr="$1" data-href-ar="$2"');
 h = h.replace('src="assets/qr/hygiene-fr.svg"', 'src="assets/qr/hygiene-ar.svg"').replace('href="assets/qr/hygiene-fr.png"', 'href="assets/qr/hygiene-ar.png"');
 // § 73 (10/12/2026) : textes CACHÉS (aria-label, title, alt) en arabe sur la page arabe (contrôle commun controle_seo.mjs)
 const CACHES_AR = [
@@ -97,6 +100,12 @@ if (manque.length) { console.log("ÉCHEC : textes arabes manquants dans app.js (
     for (const [hl, a] of [["fr", ADRESSE], ["ar", ADRESSE + "ar/"], ["x-default", ADRESSE]])
       if (!b.includes(`<xhtml:link rel="alternate" hreflang="${hl}" href="${a}"/>`)) ko.push(`plan ${u} : ${hl}`);
   }
+  // § 73 (16/12/2026, robot liens-sites) : lien vers un autre de nos sites (sauf Documents, Visa…) = même langue que la page
+  for (const [lang, page] of [["fr", html], ["ar", h]])
+    for (const m of page.matchAll(/<a\b[^>]*?\shref="https:\/\/((?:[a-z-]+\.)?clicvia\.com)(\/[^"]*)"/g)) {
+      if (m[1] === "hygiene.clicvia.com" || /^(documents|visa|monagent|conferences|message|mosquees)\./.test(m[1]) || m[2].includes("?")) continue;
+      if ((lang === "ar") !== m[2].startsWith("/ar/")) ko.push(`${lang} : lien ${m[1]}${m[2]} dans l'autre langue (§ 73)`);
+    }
   if (ko.length) { console.log("ÉCHEC LANGUES.LIENS : " + ko.join(" ; ")); process.exit(1); }
   console.log("ok LANGUES.LIENS (content-language, lien vers l'autre langue, titres, descriptions, plan du site)");
 }
