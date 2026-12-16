@@ -235,11 +235,11 @@
     var h = '<button type="button" class="famille" data-f="" aria-pressed="' + (filtreFam === "" && !voirPromos) + '"><span class="ico">' +
       svg("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z") + '</span><b>' + esc(t("tout")) + '</b><small>' + (total ? iso(String(total)) : "") + '</small></button>';
     var nbTutto = propres.length + Object.keys(tutto).length;
-    h += '<button type="button" class="famille famille-tutto" data-f="__tutto" aria-pressed="' + (filtreFam === "__tutto") + '" style="--fa:#FFE7A3;--fc:#8A5A00"><span class="ico">' +
+    h += '<button type="button" class="famille famille-tutto" data-f="__tutto" aria-pressed="' + (filtreFam === "__tutto") + '" data-fa="#FFE7A3" data-fc="#8A5A00"><span class="ico">' +
       svg("M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M8 20v-6h8v6") + "</span><b>Tutto Clean</b><small>" + (nbTutto ? iso(String(nbTutto)) : "") + "</small></button>";
     FAMILLES.forEach(function (f) {
       if (accueil && !nb[f[0]]) return;               // rayon sans produit en stock : pas de bouton vide
-      h += '<button type="button" class="famille" data-f="' + f[0] + '" aria-pressed="' + (filtreFam === f[0]) + '" style="--fa:' + f[3] + ';--fc:' + f[4] + '"><span class="ico">' +
+      h += '<button type="button" class="famille" data-f="' + f[0] + '" aria-pressed="' + (filtreFam === f[0]) + '" data-fa="' + f[3] + '" data-fc="' + f[4] + '"><span class="ico">' +
         svg(f[5]) + '</span><b>' + esc(nomFam(f)) + '</b><small>' + (nb[f[0]] ? iso(String(nb[f[0]])) : "") + '</small></button>';
     });
     nav.innerHTML = h;
@@ -262,7 +262,7 @@
     $("hero-photos").innerHTML = photos.length ? rangee(r1, "r1") + rangee(r2, "r2") : "";
     $("rayons-grille").innerHTML = FAMILLES.filter(function (f) { return ray[f[0]]; }).map(function (f) {
       var r = ray[f[0]];
-      return '<button type="button" class="rayon-tuile" data-f="' + f[0] + '" style="--fa:' + f[3] + ';--fc:' + f[4] + '"><span class="img">' +
+      return '<button type="button" class="rayon-tuile" data-f="' + f[0] + '" data-fa="' + f[3] + '" data-fc="' + f[4] + '"><span class="img">' +
         (r.i ? '<img src="' + esc(r.i) + '" alt="" loading="lazy" width="160" height="160">' : svg(f[5], 48)) + '</span><b>' + esc(nomFam(f)) + "</b><small>" +
         esc(t("compte", { n: iso(String(r.n)) })) + "</small></button>";
     }).join("");
@@ -306,8 +306,17 @@
   // produit sans photo chez le magasin (169 produits Géant le 21/11/2026) : vignette aux couleurs du rayon, dessin + marque en grand
   function sansPhoto(p) {
     var f = famille(p.f) || [0, 0, 0, "#E3F7F3", "#0B7A70", ICONE_SANS];
-    return '<span class="sans" style="--fa:' + f[3] + ';--fc:' + f[4] + '">' + svg(f[5], 56) + (p.m ? "<b>" + esc(p.m) + "</b>" : "") + "</span>";
+    return '<span class="sans" data-fa="' + f[3] + '" data-fc="' + f[4] + '">' + svg(f[5], 56) + (p.m ? "<b>" + esc(p.m) + "</b>" : "") + "</span>";
   }
+  // CSP sans 'unsafe-inline' (16/12/2026, contrôle complet point 17 : « Applying inline style violates… » à chaque clic) : les couleurs des
+  // familles ne sont plus écrites en attribut style="…" (refusé) mais en data-fa / data-fc, posées ici par le script (permis par la CSP)
+  function poserCouleurs() {
+    document.querySelectorAll("[data-fa]").forEach(function (e) {
+      if (e.dataset.faPose) return;
+      e.style.setProperty("--fa", e.dataset.fa); e.style.setProperty("--fc", e.dataset.fc || ""); e.dataset.faPose = "1";
+    });
+  }
+  new MutationObserver(poserCouleurs).observe(document.documentElement, { childList: true, subtree: true });
   function carte(p) {
     var q = panier[p.id] ? panier[p.id].q : 0, rem = remise(p);
     var photo = p.i ? '<img src="' + esc(p.i) + '" alt="' + esc((p.m ? p.m + " " : "") + p.n) + '" loading="lazy" decoding="async" width="240" height="240">'
