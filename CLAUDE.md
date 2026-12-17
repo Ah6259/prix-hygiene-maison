@@ -130,3 +130,11 @@ et modèle « suivi de prix » : dépôt privé projets-ahmed (dossier parent `_
   titre ≤ 60 (70 en arabe), description 40-155 et xhtml:link fr / ar / x-default ; contrôle en ligne : `outils visibilite/liens_langues.py hygiene`.
 - § 73 (même jour) : les textes CACHÉS de la page arabe (aria-label, title, alt) étaient en français (contrôle complet, point 2) : table `CACHES_AR`
   de `tools/construire_ar.mjs` ; tout texte caché sans arabe restant fait échouer `construire_ar.mjs` (et donc `--verifier` dans tests.yml).
+
+## 17/12/2026 — design system commun clicvia-ds (§ 91, lot 5) + mode sombre (§ 65)
+- Accord d'Ahmed (« continue avec les lots 2 à 5 », « Police commune Figtree ») : `assets/clicvia-ds/` (copie par `outils communs/design-system/synchroniser.py --site hygiene`
+  de projets-ahmed, jamais modifiée ici) chargé AVANT style.css sur les 5 pages (même `?v=`), `<html class="ds">`, plus de Google Fonts (Plus Jakarta Sans / Tajawal
+  -> Figtree / Noto Kufi Arabic hébergées, CSP `font-src 'self'`), arrondis / ombres = jetons `--ds-*`, `--p` = turquoise #0F766E (`--orange` en dépend).
+- MODE SOMBRE : bloc `prefers-color-scheme:dark` en fin de style.css (`--carte` = fonds blancs, `--navy` = texte, `--navy-fond` = bandeaux foncés ; photos et QR restent sur blanc).
+- Sélecteur de langue commun `.ds-langues` (lien `#btn-langue`, app.js ne réécrit plus son texte), pied clair signé Clicvia (`.pied.ds-pied`, `.ds-signature`),
+  en-tête plus bas au téléphone. Versions : style.css / app.js 20261217a, `CACHE_VERSION` 10. Test « clicvia-ds (§ 91) » au début de `tools/essai_page.mjs`.

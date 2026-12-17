@@ -23,7 +23,11 @@ const AR = T.ar, manque = [];
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 let h = html;
-h = h.replace('<html lang="fr" dir="ltr" translate="no" data-langue-fixe="fr">', '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar">');
+h = h.replace('<html lang="fr" dir="ltr" translate="no" data-langue-fixe="fr" class="ds">', '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar" class="ds">');
+// clicvia-ds (§ 91, 17/12/2026) : la page arabe précharge la police arabe du module ; sélecteur de langue commun (.ds-langues) inversé
+h = h.replace('<link rel="preload" href="assets/clicvia-ds/fonts/figtree-latin.woff2" as="font"', '<link rel="preload" href="assets/clicvia-ds/fonts/noto-kufi-arabic.woff2" as="font"');
+h = h.replace('<a href="/" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="/ar/" hreflang="ar" lang="ar" id="btn-langue">عربي</a>',
+  '<a href="/" hreflang="fr" lang="fr" id="btn-langue">FR</a><a href="/ar/" hreflang="ar" lang="ar" aria-current="page">عربي</a>');
 h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
 h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(TITRE_AR)}</title>`);
 h = h.replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(DESC_AR)}"`);
@@ -53,7 +57,6 @@ h = h.replace(/(\sdata-t-ph="([^"]+)"[^>]*?\splaceholder=")[^"]*"|(\splaceholder
 });
 // liens internes : ancres et accueil de la page arabe (avec <base href="/">, « #x » mènerait à la page française)
 h = h.replace(/href="#([a-z0-9-]+)"/g, 'href="ar/#$1"').replace('<a class="logo" href="./"', '<a class="logo" href="ar/"');
-h = h.replace('<button type="button" class="btn-langue" id="btn-langue" lang="ar">العربية</button>', '<button type="button" class="btn-langue" id="btn-langue" lang="fr">Français</button>');
 // § 73 (16/12/2026, robot liens-sites) : lien vers un autre de nos sites = même langue que la page, écrit DANS le HTML (lu sans script) ;
 // app.js garde l'adresse française dans data-href-fr pour le bouton de langue
 h = h.replace(/<a href="([^"]+)" data-href-ar="([^"]+)"/g, '<a href="$2" data-href-fr="$1" data-href-ar="$2"');

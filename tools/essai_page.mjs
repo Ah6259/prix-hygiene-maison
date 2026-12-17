@@ -132,6 +132,20 @@ await cmd("Network.setBlockedURLs", { urls: ["*goatcounter.com*", "*gc.zgo.at*",
 
 let defauts = 0;
 const verif = (cond, msg) => { console.log((cond ? "  ok   " : "  DÉFAUT ") + msg); if (!cond) defauts++; };
+// clicvia-ds (§ 91, lot 5 du 17/12/2026) + mode sombre (§ 65) : module commun chargé AVANT style.css (même ?v=), <html class="ds">, police
+// hébergée (aucun Google Fonts : pages + CSP font-src 'self'), arabe = Noto Kufi préchargée, --p + version sombre, pied signé, langues communes
+{ const L = f => readFileSync(join(source, f), "utf8"), acc = L("index.html"), ar = L("ar/index.html"), css = L("style.css");
+  const pages = ["index.html", "ar/index.html", "tutto-clean/index.html", "video/index.html", "commandes/index.html"].map(L);
+  console.log("\n== clicvia-ds (§ 91)");
+  verif(pages.every(h => /<html [^>]*class="ds"/.test(h) && /<link rel="stylesheet" href="(\.\.\/)?assets\/clicvia-ds\/clicvia-ds\.css\?v=(\w+)">\n<link rel="stylesheet" href="(\.\.\/)?style\.css\?v=\2">/.test(h)
+    && !/fonts\.(googleapis|gstatic)\.com/.test(h) && /font-src 'self'/.test(h))
+    && ["clicvia-ds.css", "fonts/figtree-latin.woff2", "fonts/noto-kufi-arabic.woff2"].every(f => existsSync(join(source, "assets/clicvia-ds", f))),
+    "clicvia-ds (§ 91) : module avant style.css (même ?v=), <html class=\"ds\">, police hébergée, aucun Google Fonts (5 pages + CSP)");
+  verif(/figtree-latin\.woff2" as="font"/.test(acc) && /noto-kufi-arabic\.woff2" as="font"/.test(ar), "clicvia-ds (§ 91) : police préchargée de la langue de la page (FR Figtree, AR Noto Kufi)");
+  verif(/--p:#0F766E/.test(css) && /prefers-color-scheme:dark\)\{\s*:root\{--p:#[0-9A-F]{6}[^}]*--sur-p:#0A111A/.test(css) && !/Jakarta|Tajawal/.test(css) && !/border-radius:\d+px/.test(css),
+    "clicvia-ds (§ 91) + sombre (§ 65) : --p du site et sa version sombre, polices et arrondis du module");
+  verif(/<footer class="pied ds-pied">/.test(acc) && /class="ds-signature"/.test(acc) && /class="ds-langues"/.test(acc) && /class="ds-langues"/.test(ar),
+    "clicvia-ds (§ 91) : pied signé Clicvia, sélecteur de langue commun (FR + AR)"); }
 const capture = async nom => { const r = await cmd("Page.captureScreenshot", { format: "png" }); writeFileSync(join(captures, nom + ".png"), Buffer.from(r.data, "base64")); };
 
 // « Comment fonctionne ce site ? » : repère dans app.js -> mot attendu dans l'explication (règle § 44)
@@ -199,7 +213,7 @@ for (const [nom, w, h, mobile] of [["telephone", 390, 844, true], ["ordinateur",
   const chevauche = `(() => { const a = document.querySelector(".logo-txt").getBoundingClientRect(), b = document.querySelector(".entete-actions").getBoundingClientRect();
     return document.documentElement.dir === "rtl" ? a.left < b.right : a.right > b.left; })()`;
   verif(!(await val(chevauche)), "en-tête : le nom du site n'est pas coupé par les boutons");
-  verif(await val(`(() => { const i = document.querySelector(".bandeau-haut .infos"), b = document.querySelector(".bandeau-haut .btn-langue").getBoundingClientRect();
+  verif(await val(`(() => { const i = document.querySelector(".bandeau-haut .infos"), b = document.querySelector(".bandeau-haut .ds-langues").getBoundingClientRect();
     const vis = [...i.querySelectorAll("span")].filter(s => s.offsetParent && s.getClientRects().length);
     const livraison = vis.some(s => /livr/i.test(s.textContent)), tel = /99 453 345/.test(i.textContent);
     return i.scrollWidth <= i.clientWidth + 1 && livraison && tel && i.getBoundingClientRect().right <= b.left + 1; })()`), "barre du haut : livraison + téléphone visibles, rien de coupé");

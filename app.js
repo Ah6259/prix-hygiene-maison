@@ -172,15 +172,15 @@
       if (!el.dataset.hrefFr) el.dataset.hrefFr = el.getAttribute("href");
       el.setAttribute("href", langue === "ar" ? el.dataset.hrefAr : el.dataset.hrefFr);
     });
-    var b = $("btn-langue");
-    b.textContent = langue === "ar" ? "Français" : "العربية";
-    b.lang = langue === "ar" ? "fr" : "ar";
+    var b = $("btn-langue");   // clicvia-ds (§ 91, 17/12/2026) : sélecteur commun .ds-langues (lien) sur les pages à adresse fixe ; bouton ailleurs
+    if (b && b.tagName === "BUTTON") { b.textContent = langue === "ar" ? "Français" : "العربية"; b.lang = langue === "ar" ? "fr" : "ar"; }
     var qr = "assets/qr/hygiene-" + langue;   // QR de la langue de la page (version arabe = adresse ?lang=ar)
     $("qr-image").src = qr + ".svg"; $("qr-telecharger").href = qr + ".png";
     remplirGouvs(); afficherComment(); afficherFamilles(); afficherAccueil(); afficherMaj(); afficher(); afficherPanier();
   }
-  function changerLangue() {
+  function changerLangue(e) {
     if (document.documentElement.getAttribute("data-langue-fixe")) {   // une adresse par langue : on ouvre l'autre page
+      if (e && e.preventDefault) e.preventDefault();
       try { localStorage.setItem(CLE_LANGUE, langue === "ar" ? "fr" : "ar"); } catch (e) { /* sans gravité */ }
       (window.allerVers || function (a) { location.href = a; })(langue === "ar" ? "/" : "/ar/");
       return;
