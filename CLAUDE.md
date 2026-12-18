@@ -137,4 +137,4 @@ et modèle « suivi de prix » : dépôt privé projets-ahmed (dossier parent `_
   -> Figtree / Noto Kufi Arabic hébergées, CSP `font-src 'self'`), arrondis / ombres = jetons `--ds-*`, `--p` = turquoise #0F766E (`--orange` en dépend).
 - MODE SOMBRE : bloc `prefers-color-scheme:dark` en fin de style.css (`--carte` = fonds blancs, `--navy` = texte, `--navy-fond` = bandeaux foncés ; photos et QR restent sur blanc).
 - Sélecteur de langue commun `.ds-langues` (lien `#btn-langue`, app.js ne réécrit plus son texte), pied clair signé Clicvia (`.pied.ds-pied`, `.ds-signature`),
-  en-tête plus bas au téléphone. Versions : style.css / app.js 20261217a, `CACHE_VERSION` 10. Test « clicvia-ds (§ 91) » au début de `tools/essai_page.mjs`.
+  en-tête plus bas au téléphone. Versions : style.css / app.js 20261218a, `CACHE_VERSION` 11 (module DS.MODULE du 18/12/2026). Test « clicvia-ds (§ 91) » au début de `tools/essai_page.mjs`.
