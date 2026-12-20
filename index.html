@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://api-hygiene.clicvia.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://api-hygiene.clicvia.com https://prix-eaux-tunisie.goatcounter.com https://formspree.io; form-action 'self' https://formspree.io; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://api-hygiene.clicvia.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://api-hygiene.clicvia.com https://prix-eaux-tunisie.goatcounter.com https://formspree.io https://api-email.clicvia.com; form-action 'self' https://formspree.io; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="hm-api" content="https://api-hygiene.clicvia.com">
 <meta name="robots" content="noai, noimageai">
@@ -38,8 +38,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- clicvia-ds (§ 91, 17/12/2026) : design system commun, police hébergée dans le site (plus de Google Fonts) -->
 <link rel="preload" href="assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/clicvia-ds/clicvia-ds.css?v=20261218a">
-<link rel="stylesheet" href="style.css?v=20261218a">
+<link rel="stylesheet" href="assets/clicvia-ds/clicvia-ds.css?v=20261220a">
+<link rel="stylesheet" href="style.css?v=20261220a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +216,23 @@
       <div class="comment-corps" id="comment-corps"></div>
     </details>
   </section>
+  <!-- § 86 (20/12/2026, règle générale d'Ahmed) : « Votre avis » -> service d'e-mails Clicvia -> hygiene@clicvia.com ; Formspree en secours -->
+  <section class="section conteneur comment avis" id="avis">
+    <details>
+      <summary data-t="avis-titre">Votre avis</summary>
+      <form class="avis-form" id="form-avis" action="https://formspree.io/f/mwlpakqj" method="POST" novalidate>
+        <p class="petit" data-t="avis-intro">Une remarque, un produit qui manque, une erreur de prix ? Écrivez-nous.</p>
+        <fieldset class="champs avis-champs">
+          <label><span data-t="avis-mail">Votre e-mail (pour vous répondre)</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label><span data-t="avis-msg">Votre message</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+          <input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+        <p class="erreur" id="avis-erreur" role="alert" hidden></p>
+        <p class="avis-ok" id="avis-ok" role="status" hidden></p>
+        <button type="submit" class="btn-avis" data-t="avis-envoyer">Envoyer</button>
+      </form>
+    </details>
+  </section>
 </main>
 
 <div class="barre-panier" id="barre-panier" hidden>
@@ -268,6 +285,7 @@
       <h3 data-t="pied-infos-t">Informations</h3>
       <p class="pied-liens">
         <a href="#comment" data-t="pied-comment">Comment fonctionne ce site ?</a>
+        <a href="#avis" data-t="pied-avis">Votre avis</a>
         <a href="video/" data-t="pied-video">Vidéo de présentation</a>
         <a href="https://prix-eau.clicvia.com/" data-href-ar="https://prix-eau.clicvia.com/ar/" data-lien="hygiene-eau" data-t="pied-eau">Eau minérale livrée : comparez les prix</a>
         <a href="https://clicvia.com/confidentialite/" data-href-ar="https://clicvia.com/ar/confidentialite/" data-t="pied-confid">Confidentialité</a>
@@ -279,7 +297,7 @@
 </footer>
 
 <script src="assets/son.js?v=20261120a"></script>
-<script src="app.js?v=20261218a"></script>
+<script src="app.js?v=20261220a"></script>
 <script src="assets/stats.js?v=1"></script>
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </body>

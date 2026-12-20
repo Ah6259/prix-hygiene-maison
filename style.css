@@ -452,3 +452,9 @@ body.a-panier main{padding-bottom:84px}
   .carte-adresse{background:var(--ds-surface)}
   .famille[aria-pressed=true] small,.puce[aria-pressed=true] small{color:var(--sur-p);opacity:.85}
 }
+/* § 86 Votre avis (20/12/2026) */
+.avis-form{display:grid;gap:10px;padding-bottom:16px}
+.avis-champs{grid-template-columns:1fr}
+.avis-ok{margin:0;color:var(--p-fonce);font-weight:700;font-size:14px}
+.btn-avis{min-height:44px;border:0;border-radius:var(--ds-r);background:var(--p);color:var(--sur-p);font-weight:800;font-size:16px;padding:12px 20px;justify-self:start;cursor:pointer}
+.btn-avis:disabled{opacity:.6}

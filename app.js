@@ -27,7 +27,7 @@
       note: "Prix indicatifs relevés chaque nuit sur les sites des magasins (produits en stock seulement) : ce ne sont ni les prix en rayon, ni les prix de la boutique. Tutto Clean vous donne son prix et la livraison sur WhatsApp avant de confirmer.",
       "boutique-titre": "Tutto Clean vous livre",
       "boutique-phrase": "Votre commande part sur WhatsApp ; Tutto Clean vous répond avec son prix et la livraison avant de livrer.",
-      itineraire: "Adresse de la boutique", adresse: "53 Av. de l'UMA, Borj Louizir (La Soukra)", itin: "Itinéraire →", "comment-titre": "Comment fonctionne ce site ?", commander: "Commander", "panier-titre": "Ma commande",
+      itineraire: "Adresse de la boutique", adresse: "53 Av. de l'UMA, Borj Louizir (La Soukra)", itin: "Itinéraire →", "comment-titre": "Comment fonctionne ce site ?", "avis-titre": "Votre avis", "avis-intro": "Une remarque, un produit qui manque, une erreur de prix ? Écrivez-nous.", "avis-mail": "Votre e-mail (pour vous répondre)", "avis-msg": "Votre message", "avis-envoyer": "Envoyer", "avis-ok": "Merci ! Votre message est bien envoyé.", "avis-err": "Écrivez un e-mail valide et un message.", "avis-panne": "Envoi impossible pour le moment, réessayez plus tard.", "pied-avis": "Votre avis", commander: "Commander", "panier-titre": "Ma commande",
       "c-nom": "Votre nom", "c-tel": "Votre téléphone", "c-gouv": "Gouvernorat", "c-adresse": "Adresse de livraison", "c-note": "Remarque (facultatif)",
       envoyer: "Envoyer ma commande sur WhatsApp",
       "panier-note": "Rien n'est payé ici. Tutto Clean vous répond sur WhatsApp avec son prix et les frais de livraison ; vous confirmez ensuite.",
@@ -65,7 +65,7 @@
       note: "أسعار تقريبية تُجمع كل ليلة من مواقع المتاجر (المنتجات المتوفرة فقط): ليست أسعار الرفوف ولا أسعار المحل. يعطيك Tutto Clean سعره وكلفة التوصيل عبر واتساب قبل التأكيد.",
       "boutique-titre": "Tutto Clean يوصّل إليك",
       "boutique-phrase": "يصل طلبك عبر واتساب؛ يرد عليك Tutto Clean بسعره وبكلفة التوصيل قبل التسليم.",
-      itineraire: "عنوان المحل", adresse: "53 شارع اتحاد المغرب العربي، برج الوزير (سكرة)", itin: "← الطريق", "comment-titre": "كيف يعمل الموقع؟", commander: "اطلب", "panier-titre": "طلبي",
+      itineraire: "عنوان المحل", adresse: "53 شارع اتحاد المغرب العربي، برج الوزير (سكرة)", itin: "← الطريق", "comment-titre": "كيف يعمل الموقع؟", "avis-titre": "رأيك", "avis-intro": "ملاحظة، منتج غير موجود، خطأ في سعر؟ اكتب لنا.", "avis-mail": "بريدك الإلكتروني (لنرد عليك)", "avis-msg": "رسالتك", "avis-envoyer": "أرسل", "avis-ok": "شكرًا! وصلتنا رسالتك.", "avis-err": "اكتب بريدًا إلكترونيًا صحيحًا ورسالة.", "avis-panne": "تعذّر الإرسال الآن، أعد المحاولة لاحقًا.", "pied-avis": "رأيك", commander: "اطلب", "panier-titre": "طلبي",
       "c-nom": "الاسم", "c-tel": "رقم الهاتف", "c-gouv": "الولاية", "c-adresse": "عنوان التوصيل", "c-note": "ملاحظة (اختياري)",
       envoyer: "أرسل طلبي عبر واتساب",
       "panier-note": "لا دفع هنا. يرد عليك Tutto Clean عبر واتساب بسعره وكلفة التوصيل، ثم تؤكد.",
@@ -517,6 +517,7 @@
       "<b>Commander</b> : le bouton « Ajouter » met le produit dans votre panier (gardé dans votre téléphone). « Commander » prépare un message WhatsApp avec un numéro de commande, vos produits et votre adresse : vous l'envoyez vous-même. Tutto Clean vous répond avec SON prix et les frais de livraison (toute la Tunisie) ; rien n'est payé sur le site.",
       "<b>Panne d'un magasin</b> : si un site de magasin ne répond pas, ses derniers prix restent affichés avec leur date.",
       "<b>Nos autres sites</b> : en bas de page, un lien mène vers Prix des Eaux (eau minérale livrée). Le passage d'un site à l'autre est compté sans rien savoir de vous.",
+      "<b>Votre avis</b> : en bas de page, un petit formulaire envoie votre message par e-mail à l'équipe du site (hygiene@clicvia.com) ; nous répondons à l'adresse que vous donnez.",
       "<b>Vos données</b> : aucun compte, aucun cookie ; votre nom, votre téléphone et votre adresse restent dans votre téléphone et ne partent que dans le message WhatsApp que vous envoyez. Pour le suivi de la boutique, le site garde seulement le numéro de commande, le gouvernorat et les produits (400 jours). Visites comptées sans cookie (GoatCounter)."
     ];
     var ar = [
@@ -532,13 +533,44 @@
       "<b>الطلب</b>: زر «أضف» يضع المنتج في سلتك (محفوظة في هاتفك). «اطلب» يحضّر رسالة واتساب برقم الطلب ومنتجاتك وعنوانك: ترسلها بنفسك. يرد عليك Tutto Clean بسعره هو وبكلفة التوصيل (كامل تونس)؛ لا دفع في الموقع.",
       "<b>عطل في متجر</b>: إذا لم يرد موقع متجر، تبقى آخر أسعاره معروضة مع تاريخها.",
       "<b>مواقعنا الأخرى</b>: في أسفل الصفحة رابط إلى موقع أسعار المياه (الماء المعدني يصلك إلى البيت). يُحتسب الانتقال من موقع إلى آخر دون معرفة أي شيء عنك.",
+      "<b>رأيك</b>: في أسفل الصفحة استمارة صغيرة ترسل رسالتك بالبريد الإلكتروني إلى فريق الموقع (hygiene@clicvia.com)؛ نرد على العنوان الذي تكتبه.",
       "<b>معطياتك</b>: لا حساب ولا ملفات تعريف ارتباط؛ اسمك وهاتفك وعنوانك تبقى في هاتفك ولا تخرج إلا في رسالة واتساب التي ترسلها. لمتابعة المحل، يحتفظ الموقع فقط برقم الطلب والولاية والمنتجات (400 يوم). الزيارات تُعدّ دون ملفات تعريف (GoatCounter)."
     ];
     $("comment-corps").innerHTML = (langue === "ar" ? ar : fr).map(function (p) { return "<p>" + p + "</p>"; }).join("");
   }
 
+  /* ------------------------------------------------------------ § 86 Votre avis -> hygiene@clicvia.com (Formspree en secours) */
+  function brancherAvis() {
+    var f = document.getElementById("form-avis");
+    if (!f) return;
+    document.querySelectorAll('a[href$="#avis"]').forEach(function (a) { a.addEventListener("click", function () { f.parentNode.open = true; }); });
+    if (location.hash === "#avis") f.parentNode.open = true;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("avis-erreur"), ok = $("avis-ok"), btn = f.querySelector("button");
+      var mail = String(f.email.value || "").trim(), texte = String(f.message.value || "").trim();
+      err.hidden = true; ok.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || !texte) { err.textContent = t("avis-err"); err.hidden = false; return; }
+      btn.disabled = true;
+      fetch("https://api-email.clicvia.com/message", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ site: "prix-hygiene", email: mail, message: texte, page: location.href.split("#")[0], _gotcha: f._gotcha.value || "" }) })
+        .catch(function () { return null; })
+        .then(function (r) {
+          if (r && r.ok) return r;
+          return fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+        })
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error("envoi");
+          f.reset(); ok.textContent = t("avis-ok"); ok.hidden = false;
+        })
+        .catch(function () { err.textContent = t("avis-panne"); err.hidden = false; })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+
   /* ------------------------------------------------------------ démarrage */
   function brancher() {
+    brancherAvis();
     $("btn-langue").addEventListener("click", changerLangue);
     $("familles").addEventListener("click", function (ev) {
       var b = ev.target.closest(".famille"); if (!b) return;

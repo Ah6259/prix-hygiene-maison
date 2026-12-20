@@ -146,6 +146,15 @@ const verif = (cond, msg) => { console.log((cond ? "  ok   " : "  DÉFAUT ") + m
     "clicvia-ds (§ 91) + sombre (§ 65) : --p du site et sa version sombre, polices et arrondis du module");
   verif(/<footer class="pied ds-pied">/.test(acc) && /class="ds-signature"/.test(acc) && /class="ds-langues"/.test(acc) && /class="ds-langues"/.test(ar),
     "clicvia-ds (§ 91) : pied signé Clicvia, sélecteur de langue commun (FR + AR)"); }
+// § 86 « Votre avis » (20/12/2026, règle générale d'Ahmed) : formulaire -> service d'e-mails Clicvia (site prix-hygiene -> hygiene@clicvia.com),
+// Formspree en secours, CSP connect-src, FR + AR, phrase dans « Comment fonctionne ce site ? »
+{ const L = f => readFileSync(join(source, f), "utf8"), acc = L("index.html"), ar = L("ar/index.html"), js = L("app.js");
+  console.log("\n== Votre avis (§ 86)");
+  verif([acc, ar].every(h => /id="form-avis"[^>]*action="https:\/\/formspree\.io\/f\/\w+"/.test(h) && /connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(h)
+    && /name="email"/.test(h) && /name="message"/.test(h) && /name="_gotcha"/.test(h) && /href="(ar\/)?#avis"/.test(h)),
+    "Votre avis (§ 86) : formulaire (e-mail, message, piège), lien en bas, CSP api-email (FR + AR)");
+  verif(/api-email\.clicvia\.com\/message/.test(js) && /site: "prix-hygiene"/.test(js) && /fetch\(f\.action/.test(js) && /"avis-titre": "رأيك"/.test(js) && /<b>Votre avis<\/b>/.test(js),
+    "Votre avis (§ 86) : envoi au service d'e-mails (prix-hygiene), Formspree en secours, textes FR + AR, phrase § 44"); }
 const capture = async nom => { const r = await cmd("Page.captureScreenshot", { format: "png" }); writeFileSync(join(captures, nom + ".png"), Buffer.from(r.data, "base64")); };
 
 // « Comment fonctionne ce site ? » : repère dans app.js -> mot attendu dans l'explication (règle § 44)

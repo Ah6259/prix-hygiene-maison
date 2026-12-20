@@ -138,3 +138,9 @@ et modèle « suivi de prix » : dépôt privé projets-ahmed (dossier parent `_
 - MODE SOMBRE : bloc `prefers-color-scheme:dark` en fin de style.css (`--carte` = fonds blancs, `--navy` = texte, `--navy-fond` = bandeaux foncés ; photos et QR restent sur blanc).
 - Sélecteur de langue commun `.ds-langues` (lien `#btn-langue`, app.js ne réécrit plus son texte), pied clair signé Clicvia (`.pied.ds-pied`, `.ds-signature`),
   en-tête plus bas au téléphone. Versions : style.css / app.js 20261218a, `CACHE_VERSION` 11 (module DS.MODULE du 18/12/2026). Test « clicvia-ds (§ 91) » au début de `tools/essai_page.mjs`.
+
+## 20/12/2026 — « Votre avis » (§ 86, règle générale d'Ahmed : chaque site a « Votre avis » vers SA propre adresse)
+- Section `#avis` (dépliable, après « Comment fonctionne ce site ? ») + lien « Votre avis » en bas : `brancherAvis()` d'app.js envoie au service d'e-mails
+  Clicvia (`https://api-email.clicvia.com/message`, site `prix-hygiene`) -> **hygiene@clicvia.com** (libellé Gmail « hygiene »), réponse directe au visiteur ;
+  Formspree (`action` du formulaire) seulement en SECOURS. CSP connect-src : api-email. Textes FR + AR dans le dictionnaire d'app.js ; phrase § 44.
+  Versions : style.css / app.js / clicvia-ds 20261220a, `CACHE_VERSION` 12. Essai « Votre avis (§ 86) » de tools/essai_page.mjs.
